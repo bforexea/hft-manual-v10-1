@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HFT AI FAST SCALPER v10.1 — Complete Guide</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#0f172a; --muted:#475569; --primary:#111827; --accent:#ef4444; --border:#e5e7eb; --chip:#f8fafc; --highlight:#fff3cd;
+    --step-color:#10b981; --error-color:#ef4444; --config-color:#3b82f6; --tip-color:#f59e0b; --param-color:#8b5cf6;
+    --step-bg:rgba(16, 185, 129, 0.1); --error-bg:rgba(239, 68, 68, 0.1); --config-bg:rgba(59, 130, 246, 0.1); 
+    --tip-bg:rgba(245, 158, 11, 0.1); --param-bg:rgba(139, 92, 246, 0.1);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--fg); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; line-height:1.7}
+  header{border-bottom:1px solid var(--border); background:linear-gradient(135deg, #ef4444, #dc2626, #b91c1c); color:white; text-align:center; padding:30px 0;}
+  .bar{max-width:740px; margin:0 auto; padding:0 16px; margin-left:calc(50% + 150px); transform:translateX(-50%);}
+  .brand{font-weight:900; letter-spacing:1px; font-size:32px; margin-bottom:8px; text-shadow:2px 2px 4px rgba(0,0,0,0.5)}
+  .chip{padding:8px 16px; background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.3); border-radius:999px; font-size:14px; color:rgba(255,255,255,0.95); backdrop-filter:blur(10px); box-shadow:0 4px 15px rgba(0,0,0,0.2)}
+  main{display:flex; max-width:1040px; margin:0 auto}
+  nav{width:300px; padding:16px; border-right:1px solid var(--border); position:sticky; top:0; height:100vh; overflow:auto}
+  nav h3{margin:6px 0 10px; font-size:12px; text-transform:uppercase; color:var(--muted); letter-spacing:.6px}
+  nav a{display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; color:var(--fg); text-decoration:none; font-size:14px; margin-bottom:4px}
+  nav a:hover{background:var(--chip)}
+  nav .emoji{width:18px; text-align:center}
+  .has-submenu{position:relative}
+  .submenu-arrow{margin-left:auto; transition:transform 0.3s ease}
+  .submenu{display:none; margin-left:20px; border-left:2px solid var(--border); padding-left:10px}
+  .submenu a{font-size:13px; padding:6px 8px}
+  .submenu.open{display:block}
+  .has-submenu.open .submenu-arrow{transform:rotate(180deg)}
+  .content{flex:1; padding:18px 18px 28px 18px; max-width:700px}
+  .search-wrap{display:flex; gap:8px; align-items:center}
+  .search{flex:1; padding:12px 14px; border:1px solid var(--border); border-radius:10px; background:#fff; color:var(--fg)}
+  .findbtn{padding:10px 12px; border:1px solid var(--accent); border-radius:10px; background:var(--accent); color:white; cursor:pointer; font-weight:600}
+  .hint{font-size:12px; color:var(--muted); margin:6px 0 14px}
+  h1{font-size:28px; margin:10px 0 14px}
+  h2{font-size:22px; margin:28px 0 14px}
+  h3{font-size:18px; margin:16px 0 8px}
+  h4{font-size:16px; margin:14px 0 6px}
+  p{margin:10px 0}
+  .section{margin:22px 0; padding:16px 0; border-bottom:1px dashed var(--border)}
+  .title{display:flex; align-items:center; gap:10px}
+  .badge{background:var(--accent); color:#fff; font-weight:700; border-radius:8px; padding:4px 8px; font-size:12px}
+  .lead{font-size:15px; color:var(--muted); margin-top:6px}
+  .bullets, .nums{margin:10px 0 10px 22px}
+  .bullets li, .nums li{margin:6px 0}
+  .nums{list-style: decimal}
+  .tip, .warn {padding:10px 12px; border-radius:10px; margin:12px 0}
+  .tip{border-left:4px solid #2563eb; background:#eff6ff}
+  .warn{border-left:4px solid #ef4444; background:#fef2f2}
+  .kbd{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; background:#f1f5f9; border:1px solid var(--border); padding:2px 6px; border-radius:4px}
+  .param-grid{display:grid; gap:14px; grid-template-columns:1fr;}
+  .param{border:1px solid var(--border); border-radius:12px; padding:12px; background:#fff}
+  .param h4{margin:0 0 8px 0; font-size:16px}
+  .param ul{margin:8px 0 8px 18px}
+  .shot{margin:14px 0; text-align:center}
+  .shot img{max-width:100%; border:1px solid var(--border); border-radius:10px; cursor:zoom-in}
+  .overlay{position:fixed; inset:0; background:rgba(0,0,0,.8); display:none; align-items:center; justify-content:center; z-index:9999}
+  .overlay img{max-width:92%; max-height:92%; border-radius:8px}
+  mark{background: var(--highlight); padding:0 2px; border-radius:3px}
+  .hidden{display:none!important}
+  footer{padding:24px 16px; text-align:center; background:linear-gradient(135deg, #ef4444, #dc2626, #b91c1c); color:white; border-top:1px solid var(--border); font-weight:600; text-shadow:1px 1px 2px rgba(0,0,0,0.5)}
+  .important-note{background:#fef3c7; border:1px solid #f59e0b; border-radius:8px; padding:12px; margin:12px 0}
+  .example{background:#f0f9ff; border:1px solid #0ea5e9; border-radius:8px; padding:12px; margin:12px 0}
+  
+  /* Colores temáticos por sección */
+  .section:has(#step1), .section:has(#step2), .section:has(#step3) { border-left: 4px solid var(--step-color); }
+  .section:has(#step1) .badge, .section:has(#step2) .badge, .section:has(#step3) .badge { background: var(--step-color); }
+  .section:has(#parameters) { border-left: 4px solid var(--param-color); }
+  .section:has(#parameters) .badge { background: var(--param-color); }
+  .section:has(#error-codes) { border-left: 4px solid var(--error-color); }
+  .section:has(#error-codes) .badge { background: var(--error-color); }
+  .section:has(#recovery), .section:has(#limits), .section:has(#trading-hours) { border-left: 4px solid var(--config-color); }
+  .section:has(#recovery) .badge, .section:has(#limits) .badge, .section:has(#trading-hours) .badge { background: var(--config-color); }
+  
+  /* Gradientes en headers */
+  .title { background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(248,250,252,0.8)); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+  
+  /* Animaciones hover */
+  nav a, .param, .findbtn, .badge { transition: all 0.3s ease; }
+  nav a:hover { transform: translateX(4px); }
+  .param:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+  .findbtn:hover { transform: scale(1.05); }
+  .badge:hover { transform: scale(1.1); }
+  
+  /* Back to top button */
+  .back-to-top { position: fixed; bottom: 30px; right: 30px; background: var(--accent); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; cursor: pointer; font-size: 18px; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 1000; }
+  .back-to-top.visible { opacity: 1; visibility: visible; }
+  .back-to-top:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(239,68,68,0.3); }
+  
+  /* Breadcrumbs */
+  .breadcrumbs { background: var(--chip); padding: 12px 18px; margin-bottom: 20px; border-radius: 8px; font-size: 14px; }
+  .breadcrumbs a { color: var(--accent); text-decoration: none; }
+  .breadcrumbs a:hover { text-decoration: underline; }
+  .breadcrumbs .separator { margin: 0 8px; color: var(--muted); }
+  
+  /* Tooltips */
+  .tooltip { position: relative; cursor: help; text-decoration: underline; text-decoration-style: dotted; }
+  .tooltip:hover::after { content: attr(data-tooltip); position: absolute; bottom: 125%; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 8px 12px; border-radius: 6px; font-size: 12px; white-space: nowrap; z-index: 1000; }
+  .tooltip:hover::before { content: ''; position: absolute; bottom: 115%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: #333; }
+  
+  /* Destacado de sección actual */
+  nav a.active { background: var(--accent); color: white; font-weight: 600; }
+  nav a.active .emoji { filter: brightness(0) invert(1); }
+  .submenu a.active { background: var(--accent); color: white; font-weight: 600; }
+  .submenu a.active .emoji { filter: brightness(0) invert(1); }
+  
+  /* Búsqueda mejorada */
+  .search-wrap { position: relative; }
+  .search-suggestions { position: absolute; top: 100%; left: 0; right: 80px; background: white; border: 1px solid var(--border); border-top: none; border-radius: 0 0 10px 10px; max-height: 200px; overflow-y: auto; z-index: 100; display: none; }
+  .search-suggestion { padding: 8px 12px; cursor: pointer; border-bottom: 1px solid var(--border); }
+  .search-suggestion:hover { background: var(--chip); }
+  .search-suggestion:last-child { border-bottom: none; }
+  
+  /* Checklist interactivo */
+  .setup-checklist { background: var(--step-bg); border: 1px solid var(--step-color); border-radius: 12px; padding: 20px; margin: 20px 0; }
+  .setup-checklist h3 { color: var(--step-color); margin-top: 0; }
+  .checklist-item { display: flex; align-items: center; margin: 12px 0; padding: 8px; border-radius: 6px; transition: all 0.2s ease; }
+  .checklist-item:hover { background: rgba(16, 185, 129, 0.05); }
+  .checklist-checkbox { width: 20px; height: 20px; margin-right: 12px; cursor: pointer; }
+  .checklist-item.completed { opacity: 0.7; }
+  .checklist-item.completed .checklist-text { text-decoration: line-through; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">HFT AI FAST SCALPER</div>
+    <div class="chip">Version 10.1 • Complete Interactive Guide</div>
+  </div>
+</header>
+<main>
+  <nav>
+    <h3>Contents</h3>
+    <div id="toc">
+      <a href="#welcome"><span class="emoji">👋</span>Welcome</a>
+      <a href="#step1"><span class="emoji">🍀</span>Step 1: Prepare Terminals & MT5</a>
+      <a href="#step2"><span class="emoji">🔑</span>Step 2: Get OpenRouter API Key</a>
+      <a href="#step3"><span class="emoji">🤖</span>Step 3: Experts Tab</a>
+      <a href="#troubleshooting"><span class="emoji">🔧</span>Why HFT Might Not Open Trades</a>
+      <a href="#parameters" class="has-submenu"><span class="emoji">📊</span>Parameters Guide <span class="submenu-arrow">▼</span></a>
+      <div class="submenu">
+        <a href="#param-basic"><span class="emoji">🔧</span>Basic Settings</a>
+        <a href="#param-ai"><span class="emoji">🤖</span>AI Configuration</a>
+        <a href="#param-lot"><span class="emoji">💰</span>Lot Management</a>
+        <a href="#param-sl-tp"><span class="emoji">🎯</span>SL/TP Settings</a>
+        <a href="#param-trailing"><span class="emoji">📈</span>Trailing & Breakeven</a>
+        <a href="#param-filters"><span class="emoji">🔍</span>Filters & Analysis</a>
+        <a href="#param-debug"><span class="emoji">🐛</span>Debug Options</a>
+      </div>
+      <a href="#recovery"><span class="emoji">🔄</span>Recovery System</a>
+      <a href="#limits"><span class="emoji">📈</span>Profit/Loss Limits</a>
+      <a href="#trading-hours"><span class="emoji">⏰</span>Trading Hours Control</a>
+      <a href="#presets-testing"><span class="emoji">🧪</span>Presets & Testing</a>
+      <a href="#broker-requirements"><span class="emoji">🏦</span>Broker Requirements</a>
+      <a href="#trading-styles"><span class="emoji">🎨</span>Multiple Trading Styles</a>
+      <a href="#expert-tab-tips"><span class="emoji">👀</span>Always Check Experts Tab</a>
+      <a href="#volatility-filter"><span class="emoji">🌊</span>Volatility Gate Filter</a>
+      <a href="#ai-configuration"><span class="emoji">🤖</span>AI Configuration</a>
+      <a href="#sl-tp-flexibility"><span class="emoji">⚙️</span>Flexible SL and TP</a>
+      <a href="#scalping-vs-intraday"><span class="emoji">⚡</span>Scalping vs Intraday</a>
+      <a href="#error-codes" class="has-submenu"><span class="emoji">📋</span>Error Codes & Troubleshooting <span class="submenu-arrow">▼</span></a>
+      <div class="submenu">
+        <a href="#error-webrequest"><span class="emoji">🚫</span>WebRequest Errors</a>
+        <a href="#error-autotrading"><span class="emoji">⚠️</span>AutoTrading Issues</a>
+        <a href="#error-apikey"><span class="emoji">🔑</span>API Key Problems</a>
+        <a href="#error-margin"><span class="emoji">📊</span>Margin Issues</a>
+        <a href="#error-ai"><span class="emoji">🤖</span>AI Query Problems</a>
+        <a href="#error-news"><span class="emoji">📰</span>News Feed Issues</a>
+        <a href="#error-hours"><span class="emoji">⏰</span>Trading Hours</a>
+        <a href="#error-spread"><span class="emoji">📈</span>Spread & Market</a>
+        <a href="#error-confidence"><span class="emoji">🎯</span>Confidence Issues</a>
+        <a href="#error-recovery"><span class="emoji">🔄</span>Recovery System</a>
+      </div>
+      <a href="#timezone-converter"><span class="emoji">🌍</span>Timezone Converter</a>
+    </div>
+  </nav>
+  <div class="content">
+    <div class="search-wrap">
+      <input id="search" class="search" placeholder="Search the guide… (e.g., WebRequest, Recovery, Trailing, BTC/ETH)">
+      <button id="prev" class="findbtn" title="Previous match">↑</button>
+      <button id="next" class="findbtn" title="Next match">↓</button>
+    </div>
+    
+    <div class="breadcrumbs" id="breadcrumbs">
+      <a href="#welcome">Home</a>
+    </div>
+    
+    <section class="section" id="welcome">
+      <h1>Welcome to HFT AI FAST SCALPER v10.1</h1>
+      <p>This comprehensive guide will walk you through every aspect of setting up and using the HFT AI FAST SCALPER Expert Advisor. The EA uses <span class="tooltip" data-tooltip="Artificial Intelligence technology for automated trading decisions">artificial intelligence</span> to make trading decisions with high precision and speed.</p>
+      
+      <div class="important-note">
+        <strong>Important:</strong> This guide contains complete step-by-step instructions. Follow each section carefully to ensure optimal performance.
+      </div>
+      
+      <div class="setup-checklist">
+        <h3>📋 Quick Setup Checklist</h3>
+        <p>Track your progress through the initial setup:</p>
+        
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="check1">
+          <label for="check1" class="checklist-text">Install separate MT5 terminals for each trading pair</label>
+        </div>
+        
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="check2">
+          <label for="check2" class="checklist-text">Enable WebRequest URLs in Expert Advisors settings</label>
+        </div>
+        
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="check3">
+          <label for="check3" class="checklist-text">Activate AutoTrading in all 3 required places</label>
+        </div>
+        
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="check4">
+          <label for="check4" class="checklist-text">Create OpenRouter account and make $10 deposit</label>
+        </div>
+        
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="check5">
+          <label for="check5" class="checklist-text">Generate and copy OpenRouter API key</label>
+        </div>
+        
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="check6">
+          <label for="check6" class="checklist-text">Load appropriate preset and paste API key</label>
+        </div>
+        
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="check7">
+          <label for="check7" class="checklist-text">Verify EA is working in Experts tab</label>
+        </div>
+        
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="check8">
+          <label for="check8" class="checklist-text">Adjust timezone settings if needed</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="step1">
+      <div class="title"><span class="badge">Step 1</span><h2>Prepare Terminals & MT5 Settings</h2></div>
+      <p class="lead">Set up separate terminals and enable MT5 options required by the EA.</p>
+      
+      <h3>1. Install & Separate Terminals</h3>
+      <p>You must already have your <span class="tooltip" data-tooltip="MetaTrader 5 trading platform">MT5 terminal</span> installed. With this terminal, we will use HFT on <strong><span class="tooltip" data-tooltip="Gold trading pair on 1-minute timeframe">XAUUSD in M1</span></strong>.</p>
+      
+      <p>Since from V10.1 HFT can also be used on crypto, we will install <strong>2 additional terminals</strong> (one for <span class="tooltip" data-tooltip="Bitcoin trading pair">BTCUSD</span> and another for <span class="tooltip" data-tooltip="Ethereum trading pair">ETHUSD</span>).</p>
+      
+      <h4>Install Separate Terminals for BTC and ETH</h4>
+      <ol class="nums">
+        <li>Go to your <strong>Desktop</strong>.</li>
+        <li>Create two folders: <span class="kbd">"HFT BTC"</span> and <span class="kbd">"HFT ETH"</span></li>
+        <li>Download the MT5 terminal again from your broker.</li>
+        <li>When you double-click the installer, a window will appear as shown in the image:</li>
+      </ol>
+      
+      <div class="shot">
+        <img src="images/mt5-installation-window.jpg" alt="MetaTrader 5 ICMarkets Global Setup - Installation Window" data-zoom>
+      </div>
+      
+      <p>Go to <strong>Settings → Browse → Desktop</strong>, select <span class="kbd">HFT BTC</span> (it will be highlighted in blue), click <strong>OK</strong>, then <strong>Next</strong>.</p>
+      
+      <div class="important-note">
+        <strong>Important:</strong> This way, the terminal will be installed separately inside the HFT BTC folder, independent of the default Gold terminal. Finally, click <strong>Finish</strong>.
+      </div>
+      
+      <p>Now you'll have the terminal installed inside that folder. To open it, simply double-click <span class="kbd">terminal64.exe</span>, and a completely independent MT5 terminal will launch.</p>
+      
+      <div class="shot">
+        <img src="images/terminal-folder-structure.jpg" alt="Terminal folder structure showing HFT BTC and HFT ETH folders" data-zoom>
+      </div>
+      
+      <h4>Create Demo Account in your broker</h4>
+      <p>Create a demo account (later you can use a real account) and log in. Open the <strong>BTCUSD</strong> chart, and set it to <strong>M1</strong>.</p>
+      
+      <h3>2. Enable Expert Advisor Settings</h3>
+      <p>Before placing the EA, there's a fundamental step:</p>
+      
+      <ol class="nums">
+        <li>In MT5, go to <span class="kbd">Tools → Options → Expert Advisors</span>.</li>
+        <li>Check the boxes:
+          <ul class="bullets">
+            <li><strong>Allow algorithmic trading</strong></li>
+            <li><strong>Allow WebRequest for listed URL</strong></li>
+          </ul>
+        </li>
+        <li>Add these two URLs:
+          <ul class="bullets">
+            <li><code>https://openrouter.ai/</code></li>
+            <li><code>https://nfs.faireconomy.media/</code></li>
+          </ul>
+        </li>
+      </ol>
+      
+      <div class="tip">
+        <strong>✅ It should look like this:</strong>
+      </div>
+      
+      <div class="shot">
+        <img src="images/mt5-expert-advisors-settings.jpg" alt="MT5 Expert Advisors Options showing WebRequest URLs configured" data-zoom>
+      </div>
+      
+      <p>Now, repeat the same process for <strong>ETHUSD</strong> in the ETH terminal.</p>
+      
+      <h3>3. AutoTrading Setup</h3>
+      
+      <h4>Place HFT in Each Terminal</h4>
+      <p>When you attach HFT to each chart, there are <strong>two more checks</strong> you must do:</p>
+      <ul class="bullets">
+        <li><strong>Toolbar button</strong> → AutoTrading button must be green/active ✓</li>
+        <li><strong>EA Properties → Common tab</strong> → Allow live trading ✓</li>
+      </ul>
+      
+      <div class="shot">
+        <img src="images/autotradingon.jpg" alt="AutoTrading enabled - showing green active button and EA settings" data-zoom>
+      </div>
+      
+      <div class="tip">
+        <strong>Pro Tip:</strong> For better organization and performance evaluation, use separate MT5 terminals for each trading pair (XAUUSD, BTCUSD, ETHUSD).
+      </div>
+    </section>
+
+    <section class="section" id="step2">
+      <div class="title"><span class="badge">Step 2</span><h2>Get OpenRouter API Key</h2></div>
+      <p class="lead">How to get OpenRouter ApiKey</p>
+      
+      <h3>1. Create an Account</h3>
+      <ol class="nums">
+        <li>Go to 👉 <a href="https://openrouter.ai" target="_blank">https://openrouter.ai</a></li>
+        <li>Click <strong>Sign Up</strong> (or "Continue with Google" if you prefer).</li>
+        <li>Verify your email address.</li>
+        <li>Log in to your OpenRouter dashboard.</li>
+      </ol>
+      
+      <h3>2. Make the $10 Deposit (One-Time Unlock)</h3>
+      <p>To unlock the <strong><span class="tooltip" data-tooltip="Daily limit increases from 10-20 to 1,000 free queries">1,000 free AIs queries per day</span></strong>, <span class="tooltip" data-tooltip="AI service provider platform">OpenRouter</span> requires a one-time deposit of <strong>$10</strong>.</p>
+      
+      <div class="important-note">
+        <p>Without this deposit, your account will be limited to only <strong>10–20 free queries per day</strong>.</p>
+        <p>The deposit is <strong>not consumed</strong> by the free AIs. It simply activates the higher daily limit for <strong>1 year</strong>.</p>
+        <p>Your wallet will still show the $10 balance untouched, as long as you only use the free models.</p>
+      </div>
+      
+      <p>Now, here's how to make the deposit:</p>
+      <ol class="nums">
+        <li>In the top menu, go to <span class="kbd">Billing → Wallet</span>.</li>
+        <li>Click <strong>Deposit Funds</strong>.</li>
+        <li>Enter <strong>$10</strong> (the minimum required).</li>
+        <li>Choose your payment method:
+          <ul class="bullets">
+            <li>Credit/Debit Card</li>
+            <li>PayPal</li>
+            <li>Sometimes Crypto (availability depends on region)</li>
+          </ul>
+        </li>
+        <li>Confirm the payment.</li>
+      </ol>
+      
+      <p>Once completed, your wallet will display a balance (e.g., $10.00) and your account will be upgraded to the higher limit.</p>
+      
+      <h3>3. Generate Your API Key</h3>
+      <p>In your dashboard, go to <strong>API Keys</strong>:</p>
+      <ol class="nums">
+        <li>Click <strong>Create New Key</strong>.</li>
+        <li>Give it a name, e.g., <span class="kbd">HFT</span></li>
+        <li>Copy the key immediately and save it (you'll need it in HFT).</li>
+        <li>Example format: <code>sk-or-xxxxxxxxxxxxxxxx</code></li>
+      </ol>
+      
+      <h3>4. Go to MT5 and insert Your API Key into HFT</h3>
+      <div class="warn">
+        <strong>Important:</strong> Before pasting your API key, you must first load the chosen preset for the corresponding pair. <strong>Always load the preset first, and only then paste the API key.</strong>
+      </div>
+      
+      <p>Once you have pasted your API key in the field <span class="kbd">"Place your OpenRouter API key"</span>, save this new preset with any name you like, adding <strong>"with API"</strong> at the end. This way, you won't need to do it again!</p>
+      
+      <div class="important-note">
+        <strong>Important:</strong> Never share your API key with anyone.
+      </div>
+      
+      <h3>5. Which AIs to use?</h3>
+      <p>By default, we recommend using the <strong>free AIs</strong>. You can enable just one, or multiple ones to perform voting, depending on your personal preference (or the preset you selected).</p>
+      
+      <p>For those who requested it, we've also included the option to use <strong>paid AIs</strong>:</p>
+      <ul class="bullets">
+        <li>If you want to use paid AIs, you'll need to deposit at least <strong>$20 instead of $10</strong>.</li>
+        <li>In this case, tokens will be deducted for each query. The cost is very small and becomes negligible when compared to the profits of each trade, so there's no need to worry about expenses.</li>
+      </ul>
+      
+      <div class="example">
+        <p>By default, <strong>Free AIs = True</strong>. If you wish to use the paid AIs, set <strong>Free AIs = False</strong> and <strong>Paid AIs = True</strong>.</p>
+        <p>The same API key works for both free and paid AIs.</p>
+      </div>
+    </section>
+
+    <section class="section" id="step3">
+      <div class="title"><span class="badge">Step 3</span><h2>Experts Tab</h2></div>
+      <p class="lead">Once everything is configured, the first query to the AI will be executed!</p>
+      
+      <p>Whenever you need to check what is happening, open the Terminal (press <span class="kbd">Ctrl+T</span>) and then go to the <strong>Experts</strong> tab. There you will see something like this:</p>
+      
+      <div class="shot">
+        <img src="images/expert-tab.jpg" alt="Experts Tab showing AI queries and responses" data-zoom>
+      </div>
+      
+      <h3>Possible Error Causes and Fixes:</h3>
+      <ol class="nums">
+        <li><strong>WebRequest disabled</strong> → Ensure WebRequest is enabled.</li>
+        <li><strong>AutoTrading not fully activated</strong> → Check the 3 AutoTrading switches (Options - Expert Advisor, toolbar - button, and EA properties - Common).</li>
+        <li><strong>API key issue</strong> → Verify the API key is complete and correctly entered.</li>
+      </ol>
+      
+      <h3>Additional notes:</h3>
+      <p>Sometimes an AI service returns errors. Usually, it resolves within a few minutes; if not, just switch to another model.</p>
+      <p>If the issue persists, close the pair, open a new one, and reattach the EA from scratch.</p>
+    </section>
+
+    <section class="section" id="troubleshooting">
+      <div class="title"><span class="badge">Troubleshooting</span><h2>Why HFT Might Not Open Trades</h2></div>
+      
+      <h3>1. Trading Schedule</h3>
+      <ul class="bullets">
+        <li>Verify you are within operational hours according to trading day</li>
+        <li>EA is configured for GMT+3 broker (ICMarketsSC)</li>
+        <li>If your broker uses different timezone, adjust accordingly (e.g., GMT-3 = subtract 6 hours)</li>
+      </ul>
+      
+      <h3>2. Filters to Check</h3>
+      <ul class="bullets">
+        <li><strong>Spread</strong> → If spread filter active and spread exceeds allowed value, no trades open</li>
+        <li><strong>News</strong> → If enabled, EA won't trade 30 minutes before/after news events</li>
+        <li><strong>Volatility</strong> → If enabled, AI filters discard most trades, keeping only safer ones</li>
+        <li><strong>Profit/Loss Limits</strong> → If enabled and daily threshold reached, trading stops until next day</li>
+        <li><strong>AI Confidence Percentage</strong> → EA may query but not reach required confidence to trigger trades</li>
+        <li><strong>Lot Size</strong> → Fixed lot size not allowed by broker or disproportionate to balance</li>
+      </ul>
+      
+      <h3>3. Diagnostics</h3>
+      <p>Always check the <strong>Experts</strong> tab in terminal. You'll find detailed explanations about why trades weren't opened (e.g., trade rejected, filter condition not met, etc.)</p>
+    </section>
+
+    <section class="section" id="parameters">
+      <div class="title"><span class="badge">Parameters</span><h2>Complete Parameters Guide</h2></div>
+      
+      <div class="param-grid">
+        <h3 id="param-basic">Basic Settings</h3>
+        <div class="param">
+          <h4>Expert Magic Number</h4>
+          <p>Unique identifier for trades opened by this EA.</p>
+        </div>
+        
+        <div class="param">
+          <h4>AI Response Language</h4>
+          <p>The language in which the AI will answer (default: English).</p>
+        </div>
+        
+        <div class="param">
+          <h4>Place your OpenRouter API Key</h4>
+          <p>Here you must paste your API key from OpenRouter (starts with sk-or...).</p>
+        </div>
+        
+        <h3 id="param-ai">AI Configuration</h3>
+        <div class="param">
+          <h4>Select an AI for a simple query</h4>
+          <p>Choose which AI to use if you are running with a single AI (without voting).</p>
+        </div>
+        
+        <div class="param">
+          <h4>Enable Multiple AI Consultation</h4>
+          <p>If set to true, multiple AIs will be consulted at the same time and their answers combined (voting system). If false, only one AI will be used.</p>
+        </div>
+        
+        <div class="param">
+          <h4>Include OpenRouter AI #1…#5</h4>
+          <p>Enables or disables each AI slot for voting. You can have up to 5 AIs active.</p>
+        </div>
+        
+        <div class="param">
+          <h4>Use Free models (true) or Paid models (false)</h4>
+          <p>Defines whether the slot uses a free AI or a paid AI.</p>
+        </div>
+        
+        <div class="param">
+          <h4>Free model selection</h4>
+          <p>The free AI model chosen for that slot (example: kimi-k2:free, mistral-small:free, etc.).</p>
+        </div>
+        
+        <div class="param">
+          <h4>Paid model selection</h4>
+          <p>The paid AI model to use if you select Paid models.</p>
+        </div>
+        
+        <div class="param">
+          <h4>Decision Type for Multiple AI</h4>
+          <p>Defines how decisions are made when multiple AIs are enabled.</p>
+          <ol class="nums">
+            <li><strong>Majority Decision Default:</strong> the most common use by default, Example: if 3 AIs say Buy and 2 say Sell, the EA will execute Buy.</li>
+            <li><strong>Custom Majority:</strong> You can define how many AIs are required to count as a valid majority. Example: if using 5 AIs, you may set the minimum at 4. That means at least 4 must agree for a trade to be placed. ⚠️ Be careful: if only 4 AIs respond and 3 agree, it won't count as a majority because the minimum required was 4. This option is recommended for advanced users.</li>
+            <li><strong>Unanimous Decision:</strong> All selected AIs must agree 100% (all say Buy or all say Sell). If there is any disagreement, no trade will be executed — regardless of their confidence percentage.</li>
+          </ol>
+          
+          <div class="important-note">
+            <strong>Important Notes:</strong>
+            <ul>
+              <li>If you only want to use one AI, keep Enable Multiple AI Consultation = false and select it in Select an AI for a simple query.</li>
+              <li>If you want to combine several AIs, enable multiple consultation and configure up to 5 slots.</li>
+              <li>Free AIs are recommended to start. Paid AIs require additional deposit in OpenRouter and will deduct tokens per query.</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="param">
+          <h4>Minimum Confidence (%) to trade</h4>
+          <p>Minimum AI confidence required for a trade to be executed (default: 70)</p>
+          <ul>
+            <li>A higher percentage = fewer trades (only the strongest signals will be taken).</li>
+            <li>A lower percentage = more trades, but also more risk of false signals.</li>
+          </ul>
+        </div>
+        
+        <h3 id="param-lot">Lot Management</h3>
+        <div class="param">
+          <h4>Lot Management Mode</h4>
+          <p>How the lot size is defined:</p>
+          <ol class="nums">
+            <li><strong>Fixed Lot</strong> → Always uses the same lot size.</li>
+            <li><strong>Dynamic (Risk-Based)</strong> → Adjusts lot size based on account balance and Stop Loss risk percentage.</li>
+            <li><strong>Percentage of Balance</strong> → Lot size is a percentage of the total balance (not tied to SL).</li>
+          </ol>
+        </div>
+        
+        <h3 id="param-sl-tp">SL/TP Settings</h3>
+        <div class="param">
+          <h4>SL Mode / TP Mode</h4>
+          <p>Both SL Mode and TP Mode share the same configuration options. You can choose how the EA defines Stop Loss and Take Profit levels:</p>
+          <ol class="nums">
+            <li><strong>Percentage</strong><br>
+            Defines SL/TP as a percentage of your account balance or equity.<br>
+            Example: SL = 2% means that each trade risks up to 2% of your balance.</li>
+            <li><strong>Fixed Pips</strong><br>
+            You set a constant pip value for SL/TP.<br>
+            Example: SL = 50 pips, TP = 100 pips.<br>
+            Useful for simple strategies or when testing.</li>
+            <li><strong>AI Recommendation</strong><br>
+            The AI determines the best SL and TP levels dynamically.<br>
+            Recommended if you want the EA to adapt to changing market conditions.</li>
+            <li><strong>Swing ATR</strong><br>
+            SL and TP are calculated based on the Average True Range (ATR), which measures market volatility.<br>
+            Adapts automatically: in volatile markets, SL/TP are wider.<br>
+            ⚠️ In calm markets, the ATR may generate very tight SL levels, so use this mode with caution.</li>
+          </ol>
+          
+          <div class="example">
+            <strong>💡 Recommended Setup:</strong>
+            <ul>
+              <li>Take Profit = AI Recommendation (lets the system adapt to market conditions).</li>
+              <li>Stop Loss = Percentage (ensures controlled and consistent risk per trade).</li>
+            </ul>
+            <p>Other options can be used depending on your trading style:</p>
+            <ul>
+              <li>Fixed Pips – Simple and stable, good for testing.</li>
+              <li>Swing ATR – Useful in volatile markets, but requires caution in quiet ones.</li>
+            </ul>
+          </div>
+        </div>
+        
+        <h3 id="param-trailing">Trailing & Breakeven</h3>
+        <div class="param">
+          <h4>Trailing Mode & Breakeven</h4>
+          <div class="warn">
+            <strong>Important:</strong> You cannot use Trailing and Breakeven at the same time. Choose one or the other.
+          </div>
+          
+          <h5>Trailing Mode</h5>
+          <p>The Trailing Mode allows you to automatically move the Stop Loss in favor of your position as the trade becomes profitable.</p>
+          <p><strong>Options:</strong></p>
+          <ol class="nums">
+            <li><strong>OFF</strong> – Trailing is disabled.</li>
+            <li><strong>Trail Pips</strong> – The Stop Loss is trailed by a fixed pip distance.</li>
+            <li><strong>Trail Percent</strong> – The Stop Loss is trailed based on a percentage of the profit.</li>
+          </ol>
+          <p><strong>Parameters:</strong></p>
+          <ul>
+            <li><strong>Trailing Start</strong> – The profit level (in pips or %) at which the trailing function begins.</li>
+            <li><strong>Trailing Stop</strong> – The distance (in pips or %) the Stop Loss will follow behind the current price.</li>
+            <li><strong>Trailing Step</strong> – The minimum increment required for the Stop Loss to update.<br>
+            Example: If Step = 20, the SL will only move every 20 pips of additional profit.</li>
+          </ul>
+          
+          <h5>Breakeven</h5>
+          <p>The Breakeven function moves your Stop Loss to the entry price once the trade has reached a certain profit level, ensuring the trade cannot close in loss.</p>
+          <p><strong>Parameters:</strong></p>
+          <ul>
+            <li><strong>Breakeven Enable</strong> – True/False to activate or deactivate.</li>
+            <li><strong>Breakeven Points</strong> – The number of pips in profit required before the SL is moved to breakeven.<br>
+            Example: If Breakeven Points = 30, once the trade reaches +30 pips, the SL will move to the entry price, locking in a risk-free position.</li>
+          </ul>
+        </div>
+        
+        <h3 id="param-filters">Filters & Analysis</h3>
+        <div class="param">
+          <h4>Additional Timeframe Analysis</h4>
+          <ul>
+            <li><strong>Enable Additional Timeframe Analysis</strong> → If true, EA checks another timeframe before opening trades.</li>
+            <li><strong>Select Additional Timeframe</strong> → Timeframe used (e.g., H1).</li>
+          </ul>
+        </div>
+        
+        <div class="param">
+          <h4>Spread Filter</h4>
+          <ul>
+            <li><strong>Enable Spread Filter</strong> → If true, EA won't trade when spread is too high.</li>
+            <li><strong>Maximum Allowed Spread in Pips</strong> → Max spread accepted for trades.</li>
+            <li><strong>Use Average Spread Calculation</strong> → If true, filter is based on average spread.</li>
+            <li><strong>Periods for Average Spread Calculation</strong> → Number of periods to calculate average spread.</li>
+          </ul>
+        </div>
+        
+        <div class="param">
+          <h4>News Filter</h4>
+          <ul>
+            <li><strong>Enable News Filter</strong> → If true, EA stops trading around news events.</li>
+            <li><strong>News Impact Level to Filter</strong> → Choose which news to filter (High/Medium/Both).</li>
+            <li><strong>Minutes Before News to Stop Trading</strong> → How many minutes before news the EA stops.</li>
+            <li><strong>Minutes After News to Resume Trading</strong> → How many minutes after news the EA waits before trading again.</li>
+            <li><strong>Auto-update News Panel every X minutes</strong> → Refresh interval for news feed (0 = disabled).</li>
+          </ul>
+        </div>
+        
+        <div class="param">
+          <h4>AI Frequency Management</h4>
+          <ul>
+            <li><strong>Manage AI Frequency</strong> → If true, controls how often AI is queried.</li>
+            <li><strong>If No Trade is Open, Next Query (in seconds)</strong> → Time interval for queries if no trade is open.</li>
+            <li><strong>If No Trade is Open, Next Query (in pips)</strong> → Price movement (in pips) that must occur before next query if no trade is open.</li>
+          </ul>
+        </div>
+        
+        <div class="param">
+          <h4>Volatility Gate Filter</h4>
+          <ul>
+            <li><strong>Enable Volatility Gate Filter</strong> → True/False. Activates or disables the filter.</li>
+            <li><strong>Gate Timeframe for Analysis</strong> → The timeframe used for ATR/BB analysis (e.g., 1 Minute).</li>
+            <li><strong>Gate ATR Period</strong> → ATR period used to measure volatility.</li>
+            <li><strong>Gate Bollinger Bands Period</strong> → Period for Bollinger Bands calculation.</li>
+            <li><strong>Gate Bollinger Bands Deviation</strong> → Standard deviation used for Bollinger Bands (default = 2.0).</li>
+            <li><strong>Minimum ATR Percentage</strong> → Minimum volatility required to allow trading.</li>
+            <li><strong>Maximum ATR Percentage</strong> → Maximum volatility allowed before blocking entries.</li>
+            <li><strong>Minimum BB Width</strong> → Ensures Bollinger Bands aren't too narrow.</li>
+          </ul>
+        </div>
+        
+        <h3 id="param-debug">Debug Options</h3>
+        <div class="param">
+          <h4>Debug Options</h4>
+          <ul>
+            <li><strong>Print Debug Messages</strong> → If True, prints extra logs in the Experts tab for debugging.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recovery">
+      <div class="title"><span class="badge">Recovery</span><h2>Recovery System</h2></div>
+      
+      <h3>Recovery System: Enable Recovery System</h3>
+      <p>True/False. Activates the recovery mechanism when a trade closes in loss.</p>
+      <ol class="nums">
+        <li><strong>Recovery Lot Multiplier</strong> → Multiplies lot size on recovery trades (e.g., 1.2 = +20% more lot).</li>
+        <li><strong>Recovery Step Distance (pips)</strong> → Distance in pips to trigger the next recovery trade.</li>
+        <li><strong>Maximum Recovery Trades</strong> → Maximum number of recovery trades allowed.</li>
+      </ol>
+      
+      <h3>Recovery Profit Control: Profit Type</h3>
+      <p>Defines how profit is calculated when closing a recovery sequence:</p>
+      <ul class="bullets">
+        <li><strong>Fixed Amount in Account Currency</strong> → Closes recovery once a fixed money target is reached (e.g., 100 USD).</li>
+        <li><strong>Percentage of Current Balance</strong> → Closes recovery once a % of current account balance is achieved.</li>
+        <li><strong>Percentage of Total Risk Exposed</strong> → Closes recovery once the profit equals a % of the total risk that was opened in the recovery sequence.</li>
+      </ul>
+      <p><strong>Minimum Profit Value</strong> → The minimum profit required (in chosen type) before closing the recovery sequence.</p>
+      
+      <div class="warn">
+        <strong>Warning:</strong> Recovery system increases risk. Use conservative settings and ensure adequate account balance.
+      </div>
+    </section>
+
+    <section class="section" id="limits">
+      <div class="title"><span class="badge">Limits</span><h2>Profit / Loss Limits</h2></div>
+      
+      <h3>Profit Limits:</h3>
+      <ul class="bullets">
+        <li><strong>Enable Profit Limit</strong> → True/False. Closes all trades when a specific profit is reached.</li>
+        <li><strong>Profit Limit Type</strong> → Profit target in money or % of balance.</li>
+        <li><strong>Profit Limit Amount</strong> → Amount to reach before closing all trades.</li>
+      </ul>
+      
+      <h3>Loss Limits:</h3>
+      <ul class="bullets">
+        <li><strong>Enable Loss Limit</strong> → True/False. Closes all trades when a loss limit is reached.</li>
+        <li><strong>Loss Limit Type</strong> → Loss in money or % of balance.</li>
+        <li><strong>Loss Limit Amount</strong> → Maximum loss allowed before stopping trading.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="trading-hours">
+      <div class="title"><span class="badge">Hours</span><h2>Trading Hours Control</h2></div>
+      
+      <h3>Time Controls:</h3>
+      <ul class="bullets">
+        <li><strong>Enable Trading Hours Control</strong> → True/False. Restricts trading to specific hours/days.</li>
+        <li><strong>Close All Trades at Time End</strong> → If True, closes trades when the session ends.</li>
+        <li><strong>Enable Weekend Trading</strong> → Allows or blocks weekend trades.</li>
+      </ul>
+      
+      <h3>Daily Parameters (Mon–Sun):</h3>
+      <ol class="nums">
+        <li><strong>Start Hour / Minute</strong> → When trading starts.</li>
+        <li><strong>End Hour / Minute</strong> → When trading stops.</li>
+      </ol>
+      
+      <div class="important-note">
+        <strong>🌐 Timezone Note:</strong><br>
+        The presets were made using a GMT+3 broker.<br>
+        If your broker uses a different timezone, you must adjust.<br>
+        Example: If your broker is GMT-3, subtract 6 hours from the default times.
+      </div>
+    </section>
+
+    <section class="section" id="presets-testing">
+      <div class="title"><span class="badge">Presets</span><h2>Presets & Testing</h2></div>
+      
+      <p>The presets provided are only a starting point. From there, you should test and adjust them to your own needs.</p>
+      
+      <p>For example, some traders prefer an HFT setup with a wider Stop Loss to avoid being stopped out, while for others this is not acceptable. Some traders prefer a less aggressive scalping style with fewer recovery trades, while others want a more aggressive approach for higher daily profits.</p>
+      
+      <p>All trading styles are possible, so always test and adjust according to your own preference, use a demo account to test!</p>
+      
+      <div class="warn">
+        <strong>Important:</strong> Always test on demo account first before using real money!
+      </div>
+    </section>
+
+    <section class="section" id="broker-requirements">
+      <div class="title"><span class="badge">Broker</span><h2>Broker Requirements</h2></div>
+      
+      <h3>BTC / ETH:</h3>
+      <p>When trading BTCUSD and ETHUSD, it is essential that your broker does not charge commissions.</p>
+      
+      <p>HFT can now absorb high spreads, but excessive commissions charged by some brokers on BTC and ETH make them unsuitable for HFT or scalping.</p>
+      
+      <p>Check whether your broker charges a commission or only applies a higher spread. Many brokers do not charge commission; for example: ICMarkets SC (RAW account).</p>
+      
+      <h3>XAUUSD:</h3>
+      <p>For XAUUSD, it is essential to use a RAW account. Since commissions on gold are generally much lower than on crypto, HFT can operate perfectly well.</p>
+      
+      <div class="example">
+        <strong>Recommended Brokers:</strong>
+        <ul>
+          <li><strong>ICMarkets SC (RAW account)</strong> - No commission on crypto</li>
+          <li>Low commission on gold trades</li>
+          <li>Good for all HFT trading pairs</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="trading-styles">
+      <div class="title"><span class="badge">Styles</span><h2>Multiple Trading Styles</h2></div>
+      
+      <p>As requested by users, HFT now allows different trading styles. Depending on how you configure the parameters, you can get shorter or longer trades.</p>
+      
+      <div class="example">
+        <strong>Available Trading Styles:</strong>
+        <ul>
+          <li><strong>High-Frequency Trading (HFT):</strong> Short, quick trades with tight parameters</li>
+          <li><strong>Scalping:</strong> Slightly longer trades with wider SL levels</li>
+          <li><strong>Intraday:</strong> Calmer approach with safer entries</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="expert-tab-tips">
+      <div class="title"><span class="badge">Monitoring</span><h2>Always Check the Experts Tab</h2></div>
+      
+      <p>If you ever have doubts, always read the Experts tab. It is essential to know what's happening with the EA at any given moment.</p>
+      
+      <div class="tip">
+        <strong>Pro Tip:</strong> The Experts tab shows detailed logs of all EA activities, AI responses, and any errors or warnings. Check it regularly to understand your EA's behavior.
+      </div>
+    </section>
+
+    <section class="section" id="volatility-filter">
+      <div class="title"><span class="badge">Volatility</span><h2>Volatility Gate Filter</h2></div>
+      
+      <p>If you disable this filter, you will get more trades, which makes the strategy behave more like HFT. If you enable this filter, you will get fewer trades, but they will be more accurate — closer to an intraday scalping style with safer entries, though less frequent.</p>
+      
+      <div class="example">
+        <strong>Filter Settings:</strong>
+        <ul>
+          <li><strong>Disabled:</strong> More trades, true HFT behavior</li>
+          <li><strong>Enabled:</strong> Fewer but more accurate trades, intraday style</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="ai-configuration">
+      <div class="title"><span class="badge">AI Setup</span><h2>AI Configuration</h2></div>
+      
+      <p>With just one AI and the Volatility Gate Filter, the EA can already operate effectively. If you turn the filter off, turn recovery on.</p>
+      
+      <div class="tip">
+        <strong>Recommended Configuration:</strong>
+        <ul>
+          <li>Start with single AI for simplicity</li>
+          <li>Use Volatility Gate Filter for safer entries</li>
+          <li>If filter is off, enable Recovery System</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="sl-tp-flexibility">
+      <div class="title"><span class="badge">SL/TP</span><h2>Flexible SL and TP</h2></div>
+      
+      <p>You can set Stop Loss and Take Profit levels as you like. HFT is now fully dynamic and adapts to different trading styles. You can use AI recommendations or set risk dynamically with Percentage mode.</p>
+      
+      <div class="example">
+        <strong>Options Available:</strong>
+        <ul>
+          <li><strong>AI Recommendations:</strong> Dynamic, adaptive levels</li>
+          <li><strong>Percentage Mode:</strong> Risk-based calculations</li>
+          <li><strong>Fixed Pips:</strong> Simple, consistent levels</li>
+          <li><strong>ATR-based:</strong> Volatility-adjusted levels</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="scalping-vs-intraday">
+      <div class="title"><span class="badge">Strategy</span><h2>Scalping vs Intraday</h2></div>
+      
+      <p>As a scalper, HFT requires wide SL levels. If your SL is too tight, it will be hit frequently. However, if you prefer a calmer intraday trading style, this version also supports it thanks to its fully dynamic and adaptive logic.</p>
+      
+      <div class="example">
+        <strong>Scalping Setup:</strong>
+        <ul>
+          <li>Wide SL levels to avoid frequent stops</li>
+          <li>Higher trade frequency</li>
+          <li>Recovery system enabled</li>
+        </ul>
+      </div>
+      
+      <div class="example">
+        <strong>Intraday Setup:</strong>
+        <ul>
+          <li>Volatility Gate Filter enabled</li>
+          <li>AI recommendations for SL/TP</li>
+          <li>Calmer, safer approach</li>
+        </ul>
+      </div>
+      
+    </section>
+
+    <section class="section" id="error-codes">
+      <div class="title"><span class="badge">Errors</span><h2>Error Codes & Troubleshooting Guide</h2></div>
+      
+      <h3>Common Error Messages & Solutions</h3>
+      
+      <div class="param-grid">
+        <div class="param" id="error-webrequest">
+          <h4>🚫 "WebRequest not allowed for URL"</h4>
+          <p><strong>Cause:</strong> OpenRouter URLs not added to WebRequest whitelist</p>
+          <p><strong>Solution:</strong></p>
+          <ol class="nums">
+            <li>Go to <span class="kbd">Tools → Options → Expert Advisors</span></li>
+            <li>Check <strong>Allow WebRequest for listed URL</strong></li>
+            <li>Add: <code>https://openrouter.ai/</code></li>
+            <li>Add: <code>https://nfs.faireconomy.media/</code></li>
+            <li>Restart MT5</li>
+          </ol>
+        </div>
+        
+        <div class="param">
+          <h4>🌐 "URL request failed" / "Connection timeout"</h4>
+          <p><strong>Cause:</strong> Network connectivity or firewall blocking requests</p>
+          <p><strong>Solution:</strong></p>
+          <ol class="nums">
+            <li>Check internet connection</li>
+            <li>Disable firewall/antivirus temporarily to test</li>
+            <li>Contact broker about WebRequest restrictions</li>
+            <li>Try different internet connection</li>
+            <li>Check if proxy settings are interfering</li>
+          </ol>
+        </div>
+        
+        <div class="param" id="error-autotrading">
+          <h4>⚠️ "AutoTrading is disabled"</h4>
+          <p><strong>Cause:</strong> AutoTrading not enabled in all required places</p>
+          <p><strong>Solution:</strong></p>
+          <ol class="nums">
+            <li><strong>Options:</strong> Tools → Options → Expert Advisors → Allow algorithmic trading ✓</li>
+            <li><strong>Toolbar:</strong> Click AutoTrading button (must be green/active)</li>
+            <li><strong>EA Properties:</strong> Common tab → Allow live trading ✓</li>
+          </ol>
+        </div>
+        
+        <div class="param" id="error-apikey">
+          <h4>🔑 "Invalid API Key" / "Unauthorized"</h4>
+          <p><strong>Cause:</strong> API key incorrect or not properly configured</p>
+          <p><strong>Solution:</strong></p>
+          <ol class="nums">
+            <li>Verify API key starts with <code>sk-or-</code></li>
+            <li>Check for extra spaces or characters</li>
+            <li>Ensure you made the $10 deposit in OpenRouter</li>
+            <li>Generate a new API key if needed</li>
+            <li>Paste key in <strong>exact</strong> format without modifications</li>
+          </ol>
+        </div>
+        
+        <div class="param" id="error-margin">
+          <h4>📊 "Insufficient margin" / "Not enough money"</h4>
+          <p><strong>Cause:</strong> Lot size too large for account balance</p>
+          <p><strong>Solution:</strong></p>
+          <ul class="bullets">
+            <li>Reduce lot size or use Dynamic lot management</li>
+            <li><strong>XAUUSD:</strong> 0.1 lots per $1,000 balance</li>
+            <li><strong>BTCUSD:</strong> 0.05-0.1 lots per $1,000</li>
+            <li><strong>ETHUSD:</strong> 0.1-0.2 lots per $1,000</li>
+          </ul>
+        </div>
+        
+        <div class="param">
+          <h4>💸 "Trade rejected by broker" / "Invalid volume"</h4>
+          <p><strong>Cause:</strong> Lot size not allowed by broker or market closed</p>
+          <p><strong>Solution:</strong></p>
+          <ol class="nums">
+            <li>Check broker's minimum/maximum lot sizes</li>
+            <li>Verify market is open for trading</li>
+            <li>Use lot sizes that are multiples of minimum step (usually 0.01)</li>
+            <li>Check if symbol is available for trading</li>
+            <li>Ensure account type supports the instrument</li>
+          </ol>
+        </div>
+        
+        <div class="param" id="error-ai">
+          <h4>🤖 "AI query failed" / "No response from AI"</h4>
+          <p><strong>Cause:</strong> AI service temporarily unavailable or rate limits</p>
+          <p><strong>Solution:</strong></p>
+          <ol class="nums">
+            <li>Wait 5-10 minutes (usually resolves automatically)</li>
+            <li>Switch to different AI model</li>
+            <li>Check internet connection</li>
+            <li>Verify OpenRouter account has sufficient credits</li>
+            <li>Restart EA if persistent</li>
+          </ol>
+        </div>
+        
+        <div class="param" id="error-news">
+          <h4>📰 "News data not available"</h4>
+          <p><strong>Cause:</strong> News feed connection issues</p>
+          <p><strong>Solution:</strong></p>
+          <ol class="nums">
+            <li>Check internet connection</li>
+            <li>Temporarily disable News Filter if urgent</li>
+            <li>Restart MT5</li>
+            <li>News feed usually recovers automatically</li>
+          </ol>
+        </div>
+        
+        <div class="param" id="error-hours">
+          <h4>⏰ "Trading hours restriction"</h4>
+          <p><strong>Cause:</strong> EA configured for different timezone or outside trading hours</p>
+          <p><strong>Solution:</strong></p>
+          <ol class="nums">
+            <li>Check current time vs configured trading hours</li>
+            <li>Adjust for your broker's timezone (presets use GMT+3)</li>
+            <li>Example: GMT-3 broker = subtract 6 hours from preset times</li>
+            <li>Verify weekend trading settings if trading crypto</li>
+          </ol>
+        </div>
+        
+        <div class="param" id="error-recovery">
+          <h4>🔄 "Recovery system activated"</h4>
+          <p><strong>Status:</strong> This is normal behavior, not an error</p>
+          <p><strong>Information:</strong></p>
+          <ul class="bullets">
+            <li>EA is attempting to recover from a loss</li>
+            <li>Monitor recovery trades carefully</li>
+            <li>Ensure sufficient account balance</li>
+            <li>Consider reducing Recovery Lot Multiplier if concerned</li>
+          </ul>
+        </div>
+        
+        <div class="param" id="error-spread">
+          <h4>📈 "Spread too high" / "Market closed"</h4>
+          <p><strong>Cause:</strong> Market conditions not suitable for trading</p>
+          <p><strong>Solution:</strong></p>
+          <ul class="bullets">
+            <li>Wait for better market conditions</li>
+            <li>Adjust Maximum Allowed Spread if needed</li>
+            <li>Check if market is actually open</li>
+            <li>Consider different trading session</li>
+          </ul>
+        </div>
+        
+        <div class="param" id="error-confidence">
+          <h4>🎯 "Confidence too low" / "Signal rejected"</h4>
+          <p><strong>Cause:</strong> AI confidence below minimum threshold</p>
+          <p><strong>Solution:</strong></p>
+          <ul class="bullets">
+            <li>Lower Minimum Confidence % (default: 70%)</li>
+            <li>Wait for stronger market signals</li>
+            <li>Check if Volatility Gate Filter is too restrictive</li>
+            <li>Consider using multiple AI consultation</li>
+          </ul>
+        </div>
+        
+        <div class="param">
+          <h4>🔧 "EA stopped working" / "No activity"</h4>
+          <p><strong>Cause:</strong> Various EA initialization or runtime issues</p>
+          <p><strong>Solution:</strong></p>
+          <ol class="nums">
+            <li>Remove EA from chart and reattach</li>
+            <li>Check all previous error solutions</li>
+            <li>Restart MT5 completely</li>
+            <li>Verify preset is loaded correctly</li>
+            <li>Check Experts tab for specific error messages</li>
+          </ol>
+        </div>
+      </div>
+      
+      <h3>🔍 Diagnostic Steps</h3>
+      <div class="tip">
+        <strong>Always check the Experts tab first!</strong> Most issues are clearly explained in the logs.
+        <ol class="nums">
+          <li>Press <span class="kbd">Ctrl+T</span> to open Terminal</li>
+          <li>Go to <strong>Experts</strong> tab</li>
+          <li>Look for recent error messages</li>
+          <li>Match error with solutions above</li>
+          <li>Apply solution and monitor results</li>
+        </ol>
+      </div>
+    </section>
+
+
+    <section class="section" id="timezone-converter">
+      <div class="title"><span class="badge">Timezone</span><h2>Timezone Converter</h2></div>
+      
+      <p>The EA presets were created for GMT+3 brokers. Use this converter to adjust trading hours for your broker's timezone.</p>
+      
+      <div class="param-grid">
+        <div class="param">
+          <h4>🌍 Common Broker Timezones</h4>
+          <div class="example">
+            <strong>Popular Brokers & Their Timezones:</strong>
+            <ul>
+              <li><strong>ICMarkets SC:</strong> GMT+3 (no adjustment needed)</li>
+              <li><strong>FXCM:</strong> GMT-5 (subtract 8 hours)</li>
+              <li><strong>OANDA:</strong> GMT-5 (subtract 8 hours)</li>
+              <li><strong>IG Markets:</strong> GMT+0 (subtract 3 hours)</li>
+              <li><strong>XM:</strong> GMT+3 (no adjustment needed)</li>
+              <li><strong>Pepperstone:</strong> GMT+3 (no adjustment needed)</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="param">
+          <h4>🕐 Real Trading Hours from Presets</h4>
+          <p><strong>XAUUSD (Monday to Friday - GMT+3):</strong></p>
+          <ul class="bullets">
+            <li><strong>Monday:</strong> 12:15 - 20:59</li>
+            <li><strong>Tuesday:</strong> 06:15 - 20:59</li>
+            <li><strong>Wednesday:</strong> 06:15 - 20:59</li>
+            <li><strong>Thursday:</strong> 06:15 - 20:59</li>
+            <li><strong>Friday:</strong> 06:15 - 16:30</li>
+          </ul>
+          
+          <p><strong>BTCUSD & ETHUSD (Monday to Friday - GMT+3):</strong></p>
+          <ul class="bullets">
+            <li><strong>Monday:</strong> 12:15 - 20:30</li>
+            <li><strong>Tuesday:</strong> 06:15 - 20:59</li>
+            <li><strong>Wednesday:</strong> 06:15 - 20:59</li>
+            <li><strong>Thursday:</strong> 12:15 - 20:59</li>
+            <li><strong>Friday:</strong> 06:15 - 15:30</li>
+          </ul>
+          
+          <p><strong>BTCUSD & ETHUSD (Weekends - GMT+3):</strong></p>
+          <ul class="bullets">
+            <li><strong>Saturday:</strong> 00:00 - 21:30</li>
+            <li><strong>Sunday:</strong> 00:00 - 21:30</li>
+          </ul>
+          
+          <div class="tip">
+            <strong>Important:</strong> Use the conversion formula below to calculate the exact hours for your broker's timezone. The above hours are specifically for GMT+3 brokers only.
+          </div>
+        </div>
+        
+        <div class="param">
+          <h4>🧮 Quick Conversion Formula</h4>
+          <div class="tip">
+            <strong>Step-by-Step Conversion:</strong>
+            <ol class="nums">
+              <li><strong>Find your broker's timezone</strong> (check broker website or MT5 server time)</li>
+              <li><strong>Calculate the difference</strong> from GMT+3</li>
+              <li><strong>Apply the adjustment:</strong>
+                <ul>
+                  <li>If your broker is GMT+X: Add (X-3) hours</li>
+                  <li>If your broker is GMT-X: Subtract (X+3) hours</li>
+                </ul>
+              </li>
+              <li><strong>Handle day overflow:</strong> If time goes below 0 or above 24, adjust the day</li>
+            </ol>
+          </div>
+          
+          <div class="warn">
+            <strong>Important Notes:</strong>
+            <ul>
+              <li>Some brokers use DST (Daylight Saving Time) - check if adjustment changes seasonally</li>
+              <li>Weekend crypto trading may need different hours than weekdays</li>
+              <li>Always test with small positions first after timezone adjustments</li>
+              <li>Monitor the first few days to ensure EA is trading at expected times</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="param">
+          <h4>📅 Daylight Saving Time (DST) Considerations</h4>
+          <p><strong>Important:</strong> Some regions observe DST, which can affect broker server times.</p>
+          
+          <div class="example">
+            <strong>DST Periods (approximate):</strong>
+            <ul>
+              <li><strong>Europe:</strong> Last Sunday in March to last Sunday in October</li>
+              <li><strong>USA:</strong> Second Sunday in March to first Sunday in November</li>
+              <li><strong>Australia:</strong> First Sunday in October to first Sunday in April</li>
+            </ul>
+          </div>
+          
+          <p><strong>What to do:</strong></p>
+          <ol class="nums">
+            <li>Check if your broker observes DST</li>
+            <li>Adjust trading hours accordingly during DST periods</li>
+            <li>Some brokers automatically handle DST, others don't</li>
+            <li>Monitor EA behavior during DST transitions</li>
+          </ol>
+        </div>
+      </div>
+      
+      <div class="important-note" style="margin-top: 30px;">
+        <strong>📞 Support:</strong> If you have any questions, please don't hesitate to contact us!<br>
+        <strong>🏢 BinaryForexEA Team</strong>
+      </div>
+    </section>
+
+    <footer>
+      <p>HFT AI FAST SCALPER v10.1 • Complete Interactive Guide • BinaryForexEA Team</p>
+    </footer>
+  </div>
+</main>
+
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+<div class="overlay" id="overlay">
+  <img id="overlay-img" src="">
+</div>
+
+<script>
+// Search functionality - FIXED VERSION
+const searchInput = document.getElementById('search');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+let currentMatches = [];
+let currentIndex = -1;
+
+function clearHighlights() {
+  const marks = document.querySelectorAll('mark.__hit');
+  marks.forEach(mark => {
+    const parent = mark.parentNode;
+    parent.replaceChild(document.createTextNode(mark.textContent), mark);
+    parent.normalize();
+  });
+  currentMatches = [];
+  currentIndex = -1;
+}
+
+function highlightMatches(term) {
+  if (!term.trim()) return;
+  
+  const walker = document.createTreeWalker(
+    document.querySelector('.content'),
+    NodeFilter.SHOW_TEXT,
+    {
+      acceptNode: function(node) {
+        // Skip script and style elements
+        if (node.parentNode.tagName === 'SCRIPT' || node.parentNode.tagName === 'STYLE') {
+          return NodeFilter.FILTER_REJECT;
+        }
+        // Only accept nodes with actual text content
+        return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    }
+  );
+  
+  const textNodes = [];
+  let node;
+  while (node = walker.nextNode()) {
+    textNodes.push(node);
+  }
+  
+  const regex = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  currentMatches = [];
+  
+  textNodes.forEach(textNode => {
+    const text = textNode.nodeValue;
+    let match;
+    const matches = [];
+    regex.lastIndex = 0;
+    
+    while ((match = regex.exec(text)) !== null) {
+      matches.push({
+        start: match.index,
+        end: match.index + match[0].length,
+        text: match[0]
+      });
+    }
+    
+    if (matches.length > 0) {
+      const fragment = document.createDocumentFragment();
+      let lastIndex = 0;
+      
+      matches.forEach(matchInfo => {
+        // Add text before match
+        if (matchInfo.start > lastIndex) {
+          fragment.appendChild(document.createTextNode(text.slice(lastIndex, matchInfo.start)));
+        }
+        
+        // Add highlighted match
+        const mark = document.createElement('mark');
+        mark.className = '__hit';
+        mark.textContent = matchInfo.text;
+        mark.style.backgroundColor = '#fff3cd';
+        fragment.appendChild(mark);
+        currentMatches.push(mark);
+        
+        lastIndex = matchInfo.end;
+      });
+      
+      // Add remaining text
+      if (lastIndex < text.length) {
+        fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+      }
+      
+      textNode.parentNode.replaceChild(fragment, textNode);
+    }
+  });
+  
+  // Auto-navigate to first match
+  if (currentMatches.length > 0) {
+    currentIndex = 0;
+    currentMatches[0].style.backgroundColor = '#ff6b6b';
+    currentMatches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function navigateMatches(direction) {
+  if (currentMatches.length === 0) return;
+  
+  // Clear current highlight
+  if (currentIndex >= 0 && currentIndex < currentMatches.length) {
+    currentMatches[currentIndex].style.backgroundColor = '#fff3cd';
+  }
+  
+  // Update index
+  currentIndex += direction;
+  if (currentIndex >= currentMatches.length) currentIndex = 0;
+  if (currentIndex < 0) currentIndex = currentMatches.length - 1;
+  
+  // Highlight new match
+  const match = currentMatches[currentIndex];
+  match.style.backgroundColor = '#ff6b6b';
+  match.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// Search event listeners
+searchInput.addEventListener('input', (e) => {
+  clearHighlights();
+  const term = e.target.value.trim();
+  if (term) {
+    highlightMatches(term);
+  }
+});
+
+searchInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    navigateMatches(1);
+  }
+});
+
+prevBtn.addEventListener('click', () => navigateMatches(-1));
+nextBtn.addEventListener('click', () => navigateMatches(1));
+
+// Submenu functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const hasSubmenus = document.querySelectorAll('.has-submenu');
+  
+  hasSubmenus.forEach(function(hasSubmenu) {
+    const submenu = hasSubmenu.nextElementSibling;
+    
+    if (submenu && submenu.classList.contains('submenu')) {
+      hasSubmenu.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Close other submenus
+        hasSubmenus.forEach(function(otherSubmenu) {
+          if (otherSubmenu !== hasSubmenu) {
+            otherSubmenu.classList.remove('open');
+            const otherSubmenuDiv = otherSubmenu.nextElementSibling;
+            if (otherSubmenuDiv && otherSubmenuDiv.classList.contains('submenu')) {
+              otherSubmenuDiv.classList.remove('open');
+            }
+          }
+        });
+        
+        // Toggle current submenu
+        hasSubmenu.classList.toggle('open');
+        submenu.classList.toggle('open');
+      });
+    }
+  });
+});
+
+// Image zoom functionality
+document.addEventListener('click', (e) => {
+  if (e.target.tagName === 'IMG' && e.target.hasAttribute('data-zoom')) {
+    const overlay = document.getElementById('overlay');
+    const overlayImg = document.getElementById('overlay-img');
+    overlayImg.src = e.target.src;
+    overlay.style.display = 'flex';
+  }
+});
+
+document.getElementById('overlay').addEventListener('click', (e) => {
+  if (e.target.id === 'overlay') {
+    e.target.style.display = 'none';
+  }
+});
+
+// Back to top button functionality
+const backToTopBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.pageYOffset > 300) {
+    backToTopBtn.classList.add('visible');
+  } else {
+    backToTopBtn.classList.remove('visible');
+  }
+});
+
+backToTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Breadcrumbs functionality
+function updateBreadcrumbs(sectionId) {
+  const breadcrumbs = document.getElementById('breadcrumbs');
+  const section = document.getElementById(sectionId);
+  if (!section) return;
+  
+  const sectionTitle = section.querySelector('h1, h2')?.textContent || sectionId;
+  breadcrumbs.innerHTML = `
+    <a href="#welcome">Home</a>
+    <span class="separator">›</span>
+    <span>${sectionTitle}</span>
+  `;
+}
+
+// Active section highlighting
+function highlightActiveSection() {
+  const sections = document.querySelectorAll('.section, h3[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  
+  let currentSection = '';
+  sections.forEach(section => {
+    const rect = section.getBoundingClientRect();
+    if (rect.top <= 100 && rect.bottom >= 100) {
+      currentSection = section.id;
+    }
+  });
+  
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + currentSection) {
+      link.classList.add('active');
+      updateBreadcrumbs(currentSection);
+      
+      // If it's a submenu item, also open the parent submenu
+      if (link.closest('.submenu')) {
+        const parentSubmenu = link.closest('.submenu');
+        const parentLink = parentSubmenu.previousElementSibling;
+        if (parentLink && parentLink.classList.contains('has-submenu')) {
+          parentLink.classList.add('open');
+          parentSubmenu.classList.add('open');
+        }
+      }
+    }
+  });
+}
+
+// Listen for scroll to update active section
+window.addEventListener('scroll', highlightActiveSection);
+
+// Checklist functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const checkboxes = document.querySelectorAll('.checklist-checkbox');
+  
+  checkboxes.forEach(checkbox => {
+    checkbox.addEventListener('change', function() {
+      const item = this.closest('.checklist-item');
+      if (this.checked) {
+        item.classList.add('completed');
+      } else {
+        item.classList.remove('completed');
+      }
+      
+      // Save state to localStorage
+      localStorage.setItem('hft-checklist-' + this.id, this.checked);
+    });
+    
+    // Load saved state
+    const saved = localStorage.getItem('hft-checklist-' + checkbox.id);
+    if (saved === 'true') {
+      checkbox.checked = true;
+      checkbox.closest('.checklist-item').classList.add('completed');
+    }
+  });
+});
+
+// Search suggestions functionality
+const searchSuggestions = [
+  'WebRequest', 'API Key', 'AutoTrading', 'Recovery System', 'Volatility Filter',
+  'News Filter', 'Spread Filter', 'Trailing', 'Breakeven', 'XAUUSD', 'BTCUSD', 
+  'ETHUSD', 'GMT+3', 'Timezone', 'Lot Size', 'Confidence', 'AI Models',
+  'Multiple AI', 'Expert Advisors', 'OpenRouter', 'Margin', 'Stop Loss',
+  'Take Profit', 'Trading Hours', 'Weekend Trading'
+];
+
+function createSuggestionsDropdown() {
+  const suggestionsDiv = document.createElement('div');
+  suggestionsDiv.className = 'search-suggestions';
+  suggestionsDiv.id = 'searchSuggestions';
+  document.querySelector('.search-wrap').appendChild(suggestionsDiv);
+  return suggestionsDiv;
+}
+
+const suggestionsDiv = createSuggestionsDropdown();
+
+searchInput.addEventListener('input', function(e) {
+  const value = e.target.value.toLowerCase().trim();
+  
+  // Clear previous search highlights
+  clearHighlights();
+  
+  if (value.length > 0) {
+    // Highlight matches
+    highlightMatches(value);
+    
+    // Show suggestions
+    const matches = searchSuggestions.filter(suggestion => 
+      suggestion.toLowerCase().includes(value)
+    ).slice(0, 5);
+    
+    if (matches.length > 0) {
+      suggestionsDiv.innerHTML = matches.map(match => 
+        `<div class="search-suggestion">${match}</div>`
+      ).join('');
+      suggestionsDiv.style.display = 'block';
+    } else {
+      suggestionsDiv.style.display = 'none';
+    }
+  } else {
+    suggestionsDiv.style.display = 'none';
+  }
+});
+
+// Handle suggestion clicks
+suggestionsDiv.addEventListener('click', function(e) {
+  if (e.target.classList.contains('search-suggestion')) {
+    searchInput.value = e.target.textContent;
+    suggestionsDiv.style.display = 'none';
+    clearHighlights();
+    highlightMatches(e.target.textContent);
+  }
+});
+
+// Hide suggestions when clicking outside
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.search-wrap')) {
+    suggestionsDiv.style.display = 'none';
+  }
+});
+
+// Smooth scrolling for navigation links
+document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    // Don't prevent default for submenu toggle
+    if (link.classList.contains('has-submenu')) return;
+    
+    e.preventDefault();
+    const href = link.getAttribute('href');
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Initialize active section on load
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(highlightActiveSection, 100);
+});
+</script>
+</body>
+</html>
