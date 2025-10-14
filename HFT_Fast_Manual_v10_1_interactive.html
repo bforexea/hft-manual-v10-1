@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HFT AI FAST SCALPER v10.1 — Complete Guide</title>
+<title>HFT AI FAST SCALPER v10.2 — Complete Guide</title>
 <style>
   :root{
     --bg:#ffffff; --fg:#0f172a; --muted:#475569; --primary:#111827; --accent:#ef4444; --border:#e5e7eb; --chip:#f8fafc; --highlight:#fff3cd;
@@ -127,7 +127,7 @@
 <header>
   <div class="bar">
     <div class="brand">HFT AI FAST SCALPER</div>
-    <div class="chip">Version 10.1 • Complete Interactive Guide</div>
+    <div class="chip">Version 10.2 • Complete Interactive Guide</div>
   </div>
 </header>
 <main>
@@ -157,9 +157,6 @@
       <a href="#trading-styles"><span class="emoji">🎨</span>Multiple Trading Styles</a>
       <a href="#expert-tab-tips"><span class="emoji">👀</span>Always Check Experts Tab</a>
       <a href="#volatility-filter"><span class="emoji">🌊</span>Volatility Gate Filter</a>
-      <a href="#ai-configuration"><span class="emoji">🤖</span>AI Configuration</a>
-      <a href="#sl-tp-flexibility"><span class="emoji">⚙️</span>Flexible SL and TP</a>
-      <a href="#scalping-vs-intraday"><span class="emoji">⚡</span>Scalping vs Intraday</a>
       <a href="#error-codes" class="has-submenu"><span class="emoji">📋</span>Error Codes & Troubleshooting <span class="submenu-arrow">▼</span></a>
       <div class="submenu">
         <a href="#error-webrequest"><span class="emoji">🚫</span>WebRequest Errors</a>
@@ -188,7 +185,7 @@
     </div>
     
     <section class="section" id="welcome">
-      <h1>Welcome to HFT AI FAST SCALPER v10.1</h1>
+      <h1>Welcome to HFT AI FAST SCALPER v10.2</h1>
       <p>This comprehensive guide will walk you through every aspect of setting up and using the HFT AI FAST SCALPER Expert Advisor. The EA uses <span class="tooltip" data-tooltip="Artificial Intelligence technology for automated trading decisions">artificial intelligence</span> to make trading decisions with high precision and speed.</p>
       
       <div class="important-note">
@@ -539,8 +536,8 @@
           <p>Both SL Mode and TP Mode share the same configuration options. You can choose how the EA defines Stop Loss and Take Profit levels:</p>
           <ol class="nums">
             <li><strong>Percentage</strong><br>
-            Defines SL/TP as a percentage of your account balance or equity.<br>
-            Example: SL = 2% means that each trade risks up to 2% of your balance.</li>
+            Defines SL/TP as a percentage of the entry price.<br>
+            Example: SL = 2% means 2% of the entry price (e.g., if entry is 4000, SL = 80 points).</li>
             <li><strong>Fixed Pips</strong><br>
             You set a constant pip value for SL/TP.<br>
             Example: SL = 50 pips, TP = 100 pips.<br>
@@ -552,18 +549,44 @@
             SL and TP are calculated based on the Average True Range (ATR), which measures market volatility.<br>
             Adapts automatically: in volatile markets, SL/TP are wider.<br>
             ⚠️ In calm markets, the ATR may generate very tight SL levels, so use this mode with caution.</li>
+            <li><strong>Dynamic Controlled</strong> ⭐ <span style="background:#10b981; color:white; padding:2px 6px; border-radius:4px; font-size:11px;">RECOMMENDED</span><br>
+            <strong>Automatically adjusts SL and TP based on market volatility</strong> using ATR (Average True Range).<br>
+            This mode calculates optimal levels that adapt to current market conditions.<br><br>
+            <strong>How it works:</strong>
+            <ul style="margin-top:8px">
+              <li><strong>Base Levels:</strong> You set a base SL% and TP% (default: SL=0.2%, TP=0.4% → ratio 1:2)</li>
+              <li><strong>Volatility Adjustment:</strong> The system measures ATR and adjusts levels based on volatility:</li>
+              <ul>
+                <li>Low volatility → Smaller adjustments (+25%)</li>
+                <li>Medium volatility → Moderate adjustments (+50%)</li>
+                <li>High volatility → Larger adjustments (+75%)</li>
+                <li>Very high volatility → Maximum adjustments (+100%)</li>
+              </ul>
+              <li><strong>Result:</strong> In calm markets, tighter SL/TP. In volatile markets, wider SL/TP automatically.</li>
+            </ul>
+            <br>
+            <strong>Customizing Risk-Reward Ratios:</strong>
+            <ul style="margin-top:8px">
+              <li><strong>For 1:2 ratio</strong> (default): Base SL = 0.2%, Base TP = 0.4%</li>
+              <li><strong>For 1:1 ratio:</strong> Set both equal → Base SL = 0.3%, Base TP = 0.3%</li>
+              <li><strong>For 2:1 ratio:</strong> Invert values → Base SL = 0.4%, Base TP = 0.2%</li>
+            </ul>
+            </li>
           </ol>
           
           <div class="example">
-            <strong>💡 Recommended Setup:</strong>
+            <strong>💡 Recommended Setup (v10.2+):</strong>
             <ul>
-              <li>Take Profit = AI Recommendation (lets the system adapt to market conditions).</li>
-              <li>Stop Loss = Percentage (ensures controlled and consistent risk per trade).</li>
+              <li><strong>Stop Loss = Dynamic Controlled</strong> (auto-adapts to volatility with controlled risk).</li>
+              <li><strong>Take Profit = Dynamic Controlled</strong> (auto-adapts to volatility for optimal targets).</li>
             </ul>
+            <p><strong>This combination offers the best balance between safety and profit potential.</strong></p>
             <p>Other options can be used depending on your trading style:</p>
             <ul>
+              <li>AI Recommendation – Lets AI decide levels based on technical analysis.</li>
               <li>Fixed Pips – Simple and stable, good for testing.</li>
-              <li>Swing ATR – Useful in volatile markets, but requires caution in quiet ones.</li>
+              <li>Swing ATR – Alternative volatility-based approach.</li>
+              <li>Percentage – Uses % of entry price (not balance).</li>
             </ul>
           </div>
         </div>
@@ -668,24 +691,122 @@
       <div class="title"><span class="badge">Recovery</span><h2>Recovery System</h2></div>
       
       <h3>Recovery System: Enable Recovery System</h3>
-      <p>True/False. Activates the recovery mechanism when a trade closes in loss.</p>
-      <ol class="nums">
-        <li><strong>Recovery Lot Multiplier</strong> → Multiplies lot size on recovery trades (e.g., 1.2 = +20% more lot).</li>
-        <li><strong>Recovery Step Distance (pips)</strong> → Distance in pips to trigger the next recovery trade.</li>
-        <li><strong>Maximum Recovery Trades</strong> → Maximum number of recovery trades allowed.</li>
-      </ol>
+      <p>True/False. Activates the recovery mechanism when the price moves against your position.</p>
       
-      <h3>Recovery Profit Control: Profit Type</h3>
-      <p>Defines how profit is calculated when closing a recovery sequence:</p>
+      <h3>Recovery Mode</h3>
+      <p>Choose between two recovery modes:</p>
+      
+      <div class="param" style="margin:16px 0">
+        <h4>⭐ Smart Recovery (Recommended)</h4>
+        <p><strong>Auto-optimized progressive recovery system with balance protection.</strong></p>
+        <ul class="bullets">
+          <li><strong>Progressive Step:</strong> Recovery distances increase automatically (doubles each level)</li>
+          <li><strong>Initial Step:</strong> First recovery distance (default: 50 pips, adjustable)</li>
+          <li><strong>Lot Multiplier:</strong> How much to increase lot size (default: 1.5x)</li>
+          <li><strong>Soft SL Protection:</strong> REQUIRED - Maximum loss allowed before closing all trades (default: 5% of balance)</li>
+          <li><strong>No Trade Limit:</strong> Opens recoveries as needed until Soft SL is reached</li>
+        </ul>
+        
+        <div class="example">
+          <strong>Example with Initial Step = 50 pips:</strong><br>
+          Trade 1: Entry price<br>
+          Recovery 1: -50 pips (step: 50)<br>
+          Recovery 2: -100 pips (step: 100)<br>
+          Recovery 3: -200 pips (step: 200)<br>
+          Recovery 4: -400 pips (step: 400)<br>
+          <strong>Result:</strong> 5 recoveries cover ~800 pips efficiently
+        </div>
+        
+        <div class="example" style="margin-top:12px">
+          <strong>Example with Initial Step = 100 pips:</strong><br>
+          Trade 1: Entry price<br>
+          Recovery 1: -100 pips (step: 100)<br>
+          Recovery 2: -200 pips (step: 200)<br>
+          Recovery 3: -400 pips (step: 400)<br>
+          Recovery 4: -800 pips (step: 800)<br>
+          <strong>Result:</strong> 5 recoveries cover ~1,500 pips (wider spacing, better for volatile pairs)
+        </div>
+        
+        <h5 style="margin-top:20px">How Smart Recovery Works with Dynamic Controlled SL/TP</h5>
+        <p><strong>When you have SL Mode = Dynamic Controlled, TP Mode = Dynamic Controlled, and Smart Recovery = ON:</strong></p>
+        
+        <div class="important-note" style="margin:12px 0">
+          <strong>🎯 Initial Trade (1 trade only):</strong>
+          <ul style="margin-top:8px">
+            <li><strong>SL:</strong> Soft SL protection (group level, e.g., $500 max loss)</li>
+            <li><strong>TP:</strong> Dynamic Controlled (e.g., calculated at +100 pips based on volatility)</li>
+            <li><strong>Trailing & Breakeven:</strong> Active and working normally</li>
+          </ul>
+          <p style="margin-top:8px"><strong>If price moves in favor:</strong><br>
+          → Trade closes normally at TP (e.g., +100 pips profit)<br>
+          → Recovery never activates<br>
+          → Trailing/Breakeven work as configured</p>
+          
+          <p style="margin-top:8px"><strong>If price moves against (e.g., -50 pips for Initial Step = 50):</strong><br>
+          → Recovery system activates<br>
+          → Opens Recovery 1 with lot ×1.5<br>
+          → <strong>Automatically removes TP from initial trade</strong><br>
+          → Now you have 2+ trades (recovery group active)</p>
+        </div>
+        
+        <div class="important-note" style="margin:12px 0">
+          <strong>🔄 Recovery Group Active (2+ trades):</strong>
+          <ul style="margin-top:8px">
+            <li><strong>SL:</strong> Soft SL protection shared by ALL trades (e.g., $500 total)</li>
+            <li><strong>TP:</strong> Individual TPs are IGNORED - group closes together</li>
+            <li><strong>Trailing & Breakeven:</strong> DISABLED for all trades in the group</li>
+            <li><strong>Close Condition:</strong> Only closes when:</li>
+            <ul>
+              <li>Min Profit reached (e.g., +0.1% of balance = $17) → Closes ALL in profit ✅</li>
+              <li>Soft SL reached (e.g., -5% of balance = $500) → Closes ALL, controlled loss 🛑</li>
+            </ul>
+          </ul>
+          <p style="margin-top:8px"><strong>Example:</strong><br>
+          3 trades open (Initial + 2 recoveries)<br>
+          → All share the same Soft SL limit<br>
+          → Price reverses and group reaches +$17 profit<br>
+          → System closes ALL 3 trades together in profit ✅</p>
+        </div>
+      </div>
+      
+      <div class="param" style="margin:16px 0">
+        <h4>Traditional Recovery (Advanced Users)</h4>
+        <p><strong>Manual control with fixed parameters.</strong></p>
+        <ul class="bullets">
+          <li><strong>Fixed Step:</strong> Same distance for all recoveries (e.g., 30 pips always)</li>
+          <li><strong>Recovery Lot Multiplier:</strong> Multiplies lot size (e.g., 1.2 = +20%)</li>
+          <li><strong>Maximum Recovery Trades:</strong> Hard limit on number of recoveries (e.g., 10)</li>
+          <li><strong>Soft SL Protection:</strong> Optional - Can be enabled for added safety</li>
+        </ul>
+      </div>
+      
+      <h3>Soft SL Protection</h3>
+      <p><strong>Critical safety feature that closes all recovery trades if loss reaches a limit.</strong></p>
       <ul class="bullets">
-        <li><strong>Fixed Amount in Account Currency</strong> → Closes recovery once a fixed money target is reached (e.g., 100 USD).</li>
-        <li><strong>Percentage of Current Balance</strong> → Closes recovery once a % of current account balance is achieved.</li>
-        <li><strong>Percentage of Total Risk Exposed</strong> → Closes recovery once the profit equals a % of the total risk that was opened in the recovery sequence.</li>
+        <li><strong>Soft SL Type:</strong> How to calculate the limit</li>
+        <ul>
+          <li>Fixed Amount → Dollar amount (e.g., $100)</li>
+          <li>Percentage of Balance → % of account balance (e.g., 5%)</li>
+          <li>Percentage of Risk → % of total risk exposed</li>
+        </ul>
+        <li><strong>Soft SL Value:</strong> The limit value (default: 5.0%)</li>
       </ul>
-      <p><strong>Minimum Profit Value</strong> → The minimum profit required (in chosen type) before closing the recovery sequence.</p>
+      
+      <div class="important-note">
+        <strong>Important:</strong> Soft SL is REQUIRED in Smart mode (for safety). In Traditional mode it's optional but recommended.
+      </div>
+      
+      <h3>Recovery Profit Control</h3>
+      <p>Defines when to close the recovery group in profit:</p>
+      <ul class="bullets">
+        <li><strong>Fixed Amount:</strong> Closes once a fixed dollar target is reached (e.g., $10)</li>
+        <li><strong>Percentage of Balance:</strong> Closes once a % of balance is achieved (e.g., 0.1%)</li>
+        <li><strong>Percentage of Risk:</strong> Closes once profit equals a % of exposed risk</li>
+      </ul>
+      <p><strong>Minimum Profit Value:</strong> The minimum profit required before closing the recovery sequence.</p>
       
       <div class="warn">
-        <strong>Warning:</strong> Recovery system increases risk. Use conservative settings and ensure adequate account balance.
+        <strong>Warning:</strong> Recovery system can increase exposure. Smart mode with Soft SL protection is recommended for safety.
       </div>
     </section>
 
@@ -805,62 +926,6 @@
           <li><strong>Enabled:</strong> Fewer but more accurate trades, intraday style</li>
         </ul>
       </div>
-    </section>
-
-    <section class="section" id="ai-configuration">
-      <div class="title"><span class="badge">AI Setup</span><h2>AI Configuration</h2></div>
-      
-      <p>With just one AI and the Volatility Gate Filter, the EA can already operate effectively. If you turn the filter off, turn recovery on.</p>
-      
-      <div class="tip">
-        <strong>Recommended Configuration:</strong>
-        <ul>
-          <li>Start with single AI for simplicity</li>
-          <li>Use Volatility Gate Filter for safer entries</li>
-          <li>If filter is off, enable Recovery System</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="sl-tp-flexibility">
-      <div class="title"><span class="badge">SL/TP</span><h2>Flexible SL and TP</h2></div>
-      
-      <p>You can set Stop Loss and Take Profit levels as you like. HFT is now fully dynamic and adapts to different trading styles. You can use AI recommendations or set risk dynamically with Percentage mode.</p>
-      
-      <div class="example">
-        <strong>Options Available:</strong>
-        <ul>
-          <li><strong>AI Recommendations:</strong> Dynamic, adaptive levels</li>
-          <li><strong>Percentage Mode:</strong> Risk-based calculations</li>
-          <li><strong>Fixed Pips:</strong> Simple, consistent levels</li>
-          <li><strong>ATR-based:</strong> Volatility-adjusted levels</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="scalping-vs-intraday">
-      <div class="title"><span class="badge">Strategy</span><h2>Scalping vs Intraday</h2></div>
-      
-      <p>As a scalper, HFT requires wide SL levels. If your SL is too tight, it will be hit frequently. However, if you prefer a calmer intraday trading style, this version also supports it thanks to its fully dynamic and adaptive logic.</p>
-      
-      <div class="example">
-        <strong>Scalping Setup:</strong>
-        <ul>
-          <li>Wide SL levels to avoid frequent stops</li>
-          <li>Higher trade frequency</li>
-          <li>Recovery system enabled</li>
-        </ul>
-      </div>
-      
-      <div class="example">
-        <strong>Intraday Setup:</strong>
-        <ul>
-          <li>Volatility Gate Filter enabled</li>
-          <li>AI recommendations for SL/TP</li>
-          <li>Calmer, safer approach</li>
-        </ul>
-      </div>
-      
     </section>
 
     <section class="section" id="error-codes">
@@ -1155,7 +1220,7 @@
     </section>
 
     <footer>
-      <p>HFT AI FAST SCALPER v10.1 • Complete Interactive Guide • BinaryForexEA Team</p>
+      <p>HFT AI FAST SCALPER v10.2 • Complete Interactive Guide • BinaryForexEA Team</p>
     </footer>
   </div>
 </main>
